@@ -10,9 +10,16 @@ Works with Wargaming, Lesta, and your own WGUS-compatible update services.
 Install a prebuilt executable using the instructions for your platform.
 Rust and Cargo are not required.
 
-### Windows x64 — PowerShell
+### Windows x64 — WinGet or PowerShell
 
-Run this in PowerShell:
+Install from the WinGet community repository with this command.
+
+```powershell
+winget install --id GabrielHamel.WgLauncher --exact --source winget
+```
+
+New releases can take time to reach WinGet. To install the latest GitHub
+release directly, run this command in PowerShell.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/gabrielhamel/wg-launcher/releases/latest/download/wg-launcher-cli-installer.ps1 | iex"
@@ -20,9 +27,6 @@ powershell -ExecutionPolicy Bypass -c "irm https://github.com/gabrielhamel/wg-la
 
 Follow the installer's instructions to add `wg-launcher` to your `PATH`, then
 open a new terminal.
-
-WinGet support is coming soon: the [package submission](https://github.com/microsoft/winget-pkgs/pull/468869)
-is awaiting Microsoft's approval. Until it is published, use the PowerShell installer above.
 
 ### Debian and Ubuntu x64 — apt
 

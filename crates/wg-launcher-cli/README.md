@@ -10,13 +10,26 @@ Windows/x64. Player login and launching the game are outside its scope.
 
 ## Install the CLI
 
-Install with PowerShell, apt, the shell installer, or Homebrew for your platform. Rust and Cargo are not required.
+Install with WinGet, PowerShell, apt, the shell installer, or Homebrew for your platform. Rust and Cargo are not required.
 The CLI is distributed through GitHub Releases;
 only the `wg-update-client` Rust library is published to crates.io.
 
-### Windows x64 — PowerShell
+### Windows x64 — WinGet or PowerShell
 
-Run this in PowerShell:
+Install from the WinGet community repository with this command.
+
+```powershell
+winget install --id GabrielHamel.WgLauncher --exact --source winget
+```
+
+If you installed the CLI with WinGet, use this command to upgrade it.
+
+```powershell
+winget upgrade --id GabrielHamel.WgLauncher --exact --source winget
+```
+
+New releases can take time to reach WinGet. To install the latest GitHub
+release directly, run this command in PowerShell.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/gabrielhamel/wg-launcher/releases/latest/download/wg-launcher-cli-installer.ps1 | iex"
@@ -24,9 +37,6 @@ powershell -ExecutionPolicy Bypass -c "irm https://github.com/gabrielhamel/wg-la
 
 Follow the installer's instructions to add `wg-launcher` to your `PATH`, then
 open a new terminal. To upgrade, run `wg-launcher self-update`.
-
-WinGet support is coming soon: the [package submission](https://github.com/microsoft/winget-pkgs/pull/468869)
-is awaiting Microsoft's approval. Until it is published, use the PowerShell installer above.
 
 ### Debian and Ubuntu x64 — apt
 
