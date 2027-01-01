@@ -11,7 +11,7 @@ import urllib.request
 import zipfile
 
 IDENTIFIER = "GabrielHamel.WgLauncher"
-SCHEMA = "1.12.0"
+SCHEMA = "1.28.0"
 REPOSITORY = "https://github.com/gabrielhamel/wg-launcher"
 
 
@@ -101,7 +101,11 @@ def main():
         "License": "MIT",
         "LicenseUrl": REPOSITORY + "/blob/main/crates/wg-launcher-cli/LICENSE",
         "ShortDescription": "Command-line launcher for Wargaming game assets",
-        "Description": "Discover, download, install, and update Wargaming game assets. Player login and launching the game are outside its scope.",
+        "Description": (
+            "Discover, download, install, and update Wargaming game assets. "
+            "wg-launcher is an unofficial project and is not affiliated with Wargaming. "
+            "It does not sign you in or launch games."
+        ),
         "Tags": ["cli", "wargaming", "launcher"],
         "ReleaseNotesUrl": REPOSITORY
         + "/releases/tag/"

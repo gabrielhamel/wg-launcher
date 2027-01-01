@@ -443,16 +443,23 @@ requires a new release version.
 `GabrielHamel.WgLauncher` from a verified Windows release archive. It validates
 and installs them using the native WinGet client, checks self-update refusal,
 attaches `wg-launcher-winget.zip` to the release, and submits a pull request to
-`microsoft/winget-pkgs` using the `WINGET_TOKEN` secret. The token needs only
-`public_repo` access. Microsoft validation and review control when a submission
-becomes available through `winget install`; uploading manifests alone does not
-publish the listing. The first submission is
-[PR #468869](https://github.com/microsoft/winget-pkgs/pull/468869); its author must
-complete Microsoft's Contributor License Agreement before it can be accepted.
+`microsoft/winget-pkgs` using the `WINGET_TOKEN` secret. Microsoft validation,
+review, and publication determine when a version becomes available through
+`winget install`.
 
-The hosted WinGet client currently recognizes older schema headers than the
-community repository. The workflow first validates all three files against the
-actual current Microsoft JSON schemas. Native validation may then accept only
+The submission token uses `public_repo` access. If `wingetcreate` reports that it
+cannot sync the fork, upstream workflow changes may require additional permissions.
+Use **Sync fork** on the submitting account's `winget-pkgs` fork to fast-forward
+`master` from Microsoft, then retry **Publish WinGet package** with the existing
+release tag. Check for an open submission before retrying.
+
+The WinGet installer uses the same Windows archive as direct downloads. For
+Authenticode signing, sign `wg-launcher.exe` with a trusted code-signing certificate
+before cargo-dist packages it and computes checksums. Preserve published archives
+and introduce signing in a new release.
+
+The workflow first validates all three files against Microsoft's JSON schemas.
+If a hosted WinGet client expects older schema headers, native validation accepts only
 the specific schema-header warning HRESULT, rejecting all semantic errors and
 other warnings. Installation, checksum verification, and package-manager
 ownership are still tested using WinGet itself.
